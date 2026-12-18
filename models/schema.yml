@@ -1,0 +1,28 @@
+version: 2
+sources:
+  - name: landing
+    schema: "{{ target.schema }}"
+    tables:
+      - name: raw_events
+      - name: runs
+      - name: lanes
+models:
+  - name: stg_events
+    description: First accepted occurrence of each immutable synthetic event, in UTC.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['verified', 'review']
+  - name: lane_report
+    description: One scheduled lane per run. Missing window measures are null.
+    columns:
+      - name: run_id
+        data_tests: [not_null]
+      - name: lane
+        data_tests: [not_null]
+      - name: age_min
+        description: Whole minutes since latest observed event on the minute-aligned fixture clock.

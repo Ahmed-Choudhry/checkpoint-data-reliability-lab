@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkpoint Data Reliability Platform</title>
+<link rel="stylesheet" href="board.css">
+<main>
+  <h1>Checkpoint Data Reliability Platform</h1>
+  <nav aria-label="Replay stages"></nav>
+  <section aria-live="polite">
+    <h2></h2>
+    <div class="summary">
+      <p id="stats"></p>
+      <select aria-label="Airport" id="airport">
+        <option value="">All airports</option><option>NTH</option><option>VLA</option><option>WST</option>
+      </select>
+    </div>
+    <table aria-label="Lane activity over 15 minutes">
+      <thead><tr><th>Lane</th><th>Attempts</th><th>Verified</th><th>Event age</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="trace"></p>
+  </section>
+  <footer>Synthetic data <span id="window"></span></footer>
+</main>
+<script src="data.js"></script><script src="board.js"></script>
+</html>

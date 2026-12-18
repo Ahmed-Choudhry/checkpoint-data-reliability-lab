@@ -1,0 +1,16 @@
+checkpoint:
+  target: sandbox
+  outputs:
+    sandbox:
+      type: snowflake
+      account: "{{ env_var('SF_ACCOUNT') }}"
+      user: "{{ env_var('SF_USER') }}"
+      role: "{{ env_var('SF_ROLE') }}"
+      authenticator: externalbrowser
+      database: CHECKPOINT_LAB
+      schema: DEMO
+      warehouse: CHECKPOINT_XS
+      threads: 1
+      session_parameters:
+        TIMEZONE: UTC
+        STATEMENT_TIMEOUT_IN_SECONDS: 60

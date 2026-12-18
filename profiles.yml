@@ -1,0 +1,7 @@
+checkpoint:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: lab.duckdb
+      threads: 2
